@@ -56,6 +56,7 @@ h1,h2,h3,h4{font-family:var(--ff-d);font-weight:300;line-height:1.1;text-wrap:ba
 
 /* ── Type helpers ── */
 .eyebrow{display:block;font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ac);margin-bottom:14px}
+.sec-num{display:block;font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-m);opacity:.45;margin-bottom:5px}
 .section-title{font-size:clamp(1.9rem,3.5vw,2.9rem);margin-bottom:14px}
 .section-desc{color:var(--fg-m);font-size:.975rem;max-width:580px;line-height:1.75}
 .section-head{margin-bottom:48px}
@@ -91,6 +92,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mobile-menu.open{display:flex}
 @media(max-width:768px){.nav-links{display:none}.nav-toggle{display:flex}}
 
+/* ── Ticker strip ── */
+.ticker-strip{overflow:hidden;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding-block:11px;background:var(--bg-s)}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker-scroll 34s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-track span{font-size:.67rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--fg-m);padding-right:52px;flex-shrink:0}
+@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
 /* ── Breadcrumb ── */
 .breadcrumb-wrap{border-bottom:1px solid var(--bd)}
 .breadcrumb{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--fg-m);padding-block:14px;flex-wrap:wrap}
@@ -104,6 +112,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card-icon{width:42px;height:42px;border-radius:var(--r-sm);background:var(--ac-g);border:1px solid var(--bd-m);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px}
 .card h3{font-family:var(--ff-d);font-size:1.15rem;font-weight:400;margin-bottom:8px}
 .card p{font-size:.875rem;color:var(--fg-m);line-height:1.65}
+.card-cta{display:inline-block;margin-top:18px;font-size:.78rem;font-weight:600;color:var(--ac);letter-spacing:.04em;transition:.15s}
+.card:hover .card-cta{letter-spacing:.08em}
 
 /* ── Grids ── */
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -226,13 +236,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ── Use case list ── */
 .use-cases{display:flex;flex-direction:column;gap:16px;margin-top:32px}
 .use-case{display:flex;gap:16px;align-items:flex-start;padding:20px;background:var(--bg-s);border:1px solid var(--bd);border-radius:var(--r-md)}
-.use-case-icon{font-size:1.4rem;flex-shrink:0;line-height:1}
+.use-case-icon{font-family:var(--ff-d);font-size:.95rem;font-weight:300;color:var(--fg-m);opacity:.45;flex-shrink:0;min-width:28px;line-height:1.2;letter-spacing:.04em;padding-top:3px}
 .use-case h4{font-family:var(--ff-d);font-size:1.1rem;font-weight:400;margin-bottom:6px}
 .use-case p{font-size:.875rem;color:var(--fg-m);line-height:1.6}
 
 /* ── Page hero ── */
 .page-hero{padding-block:72px 56px}
-.page-hero h1{font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:300;margin-bottom:20px;letter-spacing:-.02em}
+.page-hero h1{font-size:clamp(2.9rem,6.5vw,5.4rem);font-weight:300;margin-bottom:24px;letter-spacing:-.035em;line-height:1.05}
 .page-hero .lead{font-size:1.05rem;color:var(--fg-m);max-width:620px;margin-bottom:32px;line-height:1.75}
 .page-hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
