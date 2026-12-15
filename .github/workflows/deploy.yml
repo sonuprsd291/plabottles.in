@@ -22,7 +22,7 @@ jobs:
           server: 91.108.107.204  # Hostinger FTP IP (ftp.plabottles.in not in DNS yet)
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
+          protocol: ftps
           port: 21
           local-dir: ./
           server-dir: ./
