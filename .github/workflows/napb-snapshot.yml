@@ -55,7 +55,7 @@ jobs:
           find -l . > snapshot/listing-full.txt
           mirror --verbose=1 --parallel=4 --no-perms --exclude-glob .git/ --exclude-glob wp-content/cache/ --exclude-glob wp-content/litespeed/ --exclude-glob wp-content/ai1wm-backups/ --exclude-glob wp-content/updraft/ -x '\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|ico|heic|mp4|mov|webm|m4v|avi|mp3|wav|ogg|pdf|psd|woff2?|ttf|eot|otf|wpress)$' -x '\.(zip|tar|gz|tgz|rar|7z|sql)$' . snapshot/site
           LFTP
-          lftp --env-password -u "$FTP_USER" "$HOST" -f cmds.lftp
+          lftp -c "open --env-password -u \"$FTP_USER\" \"$HOST\"; source cmds.lftp"
           echo "Files downloaded: $(find snapshot/site -type f | wc -l)"
           du -sh snapshot/site
 
