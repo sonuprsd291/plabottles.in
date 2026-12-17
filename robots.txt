@@ -1,4 +1,6 @@
+# plabottles.in
 User-agent: *
 Allow: /
+Disallow: /404.html
 
 Sitemap: https://plabottles.in/sitemap.xml

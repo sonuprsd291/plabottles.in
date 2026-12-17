@@ -155,7 +155,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .form-submit:hover{background:var(--ac-d)}
 .form-note{font-size:.75rem;color:var(--fg-m);text-align:center;margin-top:12px;line-height:1.5}
 .form-success{display:none;text-align:center;padding:40px 20px}
-.form-success h4{font-family:var(--ff-d);font-size:1.4rem;color:var(--ac);margin-bottom:8px;font-weight:700}
+.form-success h3{font-family:var(--ff-d);font-size:1.4rem;color:var(--ac);margin-bottom:8px;font-weight:700}
 .form-success p{color:var(--fg-m);font-size:.9rem}
 
 /* ── Manifesto ── */
@@ -170,7 +170,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .footer-brand-name{font-family:var(--ff-d);font-size:1.25rem;font-weight:800;margin-bottom:10px}
 .footer-brand-name b{color:var(--ac)}
 .footer-brand p{font-size:.85rem;color:var(--fg-m);max-width:260px;line-height:1.65;margin-top:8px}
-.footer-col h5{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-m);margin-bottom:14px}
+.footer-col .footer-h{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-m);margin-bottom:14px}
 .footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
 .footer-links a{font-size:.85rem;color:var(--fg-m);transition:.2s}
 .footer-links a:hover{color:var(--ac)}
@@ -229,7 +229,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .use-cases{display:flex;flex-direction:column;gap:16px;margin-top:32px}
 .use-case{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;background:#fff;box-shadow:var(--sh-sm);border:1px solid var(--bd);border-radius:var(--r-md)}
 .use-case-icon{font-family:var(--ff-d);font-size:.95rem;font-weight:800;color:var(--ac);opacity:1;flex-shrink:0;min-width:28px;line-height:1.2;letter-spacing:.04em;padding-top:3px}
-.use-case h4{font-family:var(--ff-d);font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.use-case h3{font-family:var(--ff-d);font-size:1.1rem;font-weight:700;margin-bottom:6px}
 .use-case p{font-size:.92rem;color:var(--fg-m);line-height:1.6}
 
 /* ── Page hero ── */
@@ -304,3 +304,5 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .stat-num{font-size:1.5rem}
   .nav-cta{font-size:.78rem;padding:9px 14px}
 }
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ac);color:#fff;padding:10px 16px;border-radius:var(--r-sm);font-weight:600}
+.skip-link:focus{top:12px}
