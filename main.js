@@ -38,27 +38,33 @@
   });
 })();
 
-/* ── Lead form ── */
+/* ── Lead form (Google Apps Script → "Plabottle.in Lead" sheet) ── */
 (function(){
   const form = document.getElementById('leadForm');
   if(!form) return;
   form.addEventListener('submit', async e=>{
     e.preventDefault();
+    if(!form.reportValidity()) return;
     const btn = form.querySelector('.form-submit');
+    const label = btn.textContent;
     btn.textContent = 'Sending…';
     btn.disabled = true;
-    const data = Object.fromEntries(new FormData(form));
-    // Replace with real endpoint — Formspree or n8n webhook
-    const ENDPOINT = form.dataset.endpoint || 'https://formspree.io/f/YOUR_FORM_ID';
+    const data = new URLSearchParams(new FormData(form));
+    if(data.get('website')) return; // honeypot: bots fill hidden field
+    data.delete('website');
+    data.set('page', location.pathname);
+    data.set('source', 'plabottles.in');
+    // Sheets reads values starting with + = - @ as formulas (e.g. "+91…" → #ERROR!)
+    for (const [k,v] of [...data]) if (/^[=+\-@]/.test(v)) data.set(k, "'" + v);
     try {
-      const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(data)});
-      if(r.ok){
-        form.style.display='none';
-        const s = document.getElementById('formSuccess');
-        if(s) s.style.display='block';
-      } else { throw new Error('server'); }
+      // Apps Script web apps don't send CORS headers, so post opaque (no-cors)
+      await fetch(form.dataset.endpoint, {method:'POST', mode:'no-cors', body:data});
+      form.style.display='none';
+      const s = document.getElementById('formSuccess');
+      if(s) s.style.display='block';
+      if(window.gtag) gtag('event','generate_lead',{form:location.pathname});
     } catch(_){
-      btn.textContent = 'Submit Enquiry';
+      btn.textContent = label;
       btn.disabled = false;
       alert('Something went wrong. Please WhatsApp us at +91 93111 05270 or email info@notapetbottle.com');
     }
