@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://plabottles.in/</loc>
+    <image:image><image:loc>https://plabottles.in/img/npb-pla-mineral-water-bottle-1000ml-1024.webp</image:loc></image:image>
+    <image:image><image:loc>https://plabottles.in/img/npb-pla-packaged-drinking-water-shelf-1024.webp</image:loc></image:image>
+    <image:image><image:loc>https://plabottles.in/img/npb-pla-mineral-water-bottle-in-ice-1024.webp</image:loc></image:image>
+    <image:image><image:loc>https://plabottles.in/img/npb-pla-bottle-corn-feedstock-1024.webp</image:loc></image:image>
     <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
   </url>
