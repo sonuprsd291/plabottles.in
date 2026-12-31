@@ -52,6 +52,14 @@
     const data = new URLSearchParams(new FormData(form));
     if(data.get('website')) return; // honeypot: bots fill hidden field
     data.delete('website');
+    // Private label form: map its own field names to the sheet's columns
+    [['brand','company'],['monthly_volume','volume']].forEach(([from,to])=>{
+      if(data.has(from)){ data.set(to, data.get(from)); data.delete(from); }
+    });
+    const extra = [['bottle_sizes','Sizes'],['application','Use']].map(([f,l])=>{
+      const v = data.get(f); data.delete(f); return v ? l+': '+v : '';
+    }).filter(Boolean);
+    if(extra.length) data.set('message', [data.get('message'), ...extra].filter(Boolean).join(' | '));
     data.set('page', location.pathname);
     data.set('source', 'plabottles.in');
     // Sheets reads values starting with + = - @ as formulas (e.g. "+91…" → #ERROR!)
