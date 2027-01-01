@@ -34,6 +34,7 @@
       const wasOpen = item.classList.contains('open');
       document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
       if(!wasOpen) item.classList.add('open');
+      document.querySelectorAll('.faq-item .faq-q').forEach(q=>q.setAttribute('aria-expanded', q.closest('.faq-item').classList.contains('open')));
     });
   });
 })();
@@ -79,10 +80,12 @@
   });
 })();
 
-/* ── WhatsApp taps → GA4 key event ── */
+/* ── WhatsApp, phone and email taps → GA4 events ── */
 (function(){
   document.addEventListener('click', e=>{
     const a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]');
     if(a && window.gtag) gtag('event','whatsapp_click');
+    const c = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if(c && window.gtag) gtag('event', c.protocol === 'tel:' ? 'click_to_call' : 'email_click');
   });
 })();
